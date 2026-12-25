@@ -1,0 +1,570 @@
+/* absolutcas.com — plain, fast, readable CSS */
+
+:root {
+  color-scheme: light dark;
+  --bg: #fafaf7;
+  --bg-alt: #f1f1eb;
+  --fg: #141414;
+  --muted: #57574f;
+  --line: #d6d6cd;
+  --link: #0b57d0;
+  --link-hover: #0842a0;
+  --btn-bg: #141414;
+  --btn-fg: #fafaf7;
+  --ok: #1b5e20;
+  --bad: #b00020;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111110;
+    --bg-alt: #1a1a18;
+    --fg: #e8e8e2;
+    --muted: #9a9a90;
+    --line: #2e2e29;
+    --link: #8ab4f8;
+    --link-hover: #aecbfa;
+    --btn-bg: #e8e8e2;
+    --btn-fg: #111110;
+    --ok: #81c784;
+    --bad: #ef9a9a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #111110;
+  --bg-alt: #1a1a18;
+  --fg: #e8e8e2;
+  --muted: #9a9a90;
+  --line: #2e2e29;
+  --link: #8ab4f8;
+  --link-hover: #aecbfa;
+  --btn-bg: #e8e8e2;
+  --btn-fg: #111110;
+  --ok: #81c784;
+  --bad: #ef9a9a;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0 1.25rem;
+}
+
+.wrap, .container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.wrap.wide {
+  max-width: 960px;
+}
+
+/* ---------- Header / Footer ---------- */
+
+.site-head {
+  padding: 1.75rem 0 1rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--fg);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.brand:hover {
+  text-decoration: underline;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  font-size: 0.92rem;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.theme-toggle:hover {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+.site-foot {
+  margin-top: 3.5rem;
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+}
+
+.site-foot a {
+  color: var(--muted);
+}
+
+.site-foot a:hover {
+  color: var(--fg);
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+}
+
+/* ---------- Typography ---------- */
+
+h1, h2, h3 {
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 4.5vw, 2.4rem);
+  margin-bottom: 0.9rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.lead {
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: var(--fg);
+}
+
+.meta, .section-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+ul, ol {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2rem 0;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg-alt);
+  padding: 0.1em 0.3em;
+  border-radius: 2px;
+}
+
+/* ---------- Buttons & Forms ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.75rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.6rem 1.05rem;
+  border: 1px solid var(--fg);
+  background: transparent;
+  color: var(--fg);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.btn:hover {
+  background: var(--bg-alt);
+  color: var(--fg);
+}
+
+.btn.primary,
+.btn.primary-btn {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border-color: var(--btn-bg);
+}
+
+.btn.primary:hover,
+.btn.primary-btn:hover {
+  opacity: 0.88;
+  color: var(--btn-fg);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.waitlist {
+  margin: 1.75rem 0;
+  padding: 1.25rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+}
+
+.waitlist h2 {
+  margin: 0 0 0.4rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.15rem;
+}
+
+.waitlist p {
+  font-size: 0.94rem;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+}
+
+.waitlist-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.waitlist-row input[type="email"] {
+  flex: 1 1 220px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.waitlist-row input[type="email"]:focus {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+
+.form-msg {
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ok);
+}
+
+.form-msg.bad {
+  color: var(--bad);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ---------- Hardware & Capabilities Lists ---------- */
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0 1.25rem;
+  font-size: 0.95rem;
+}
+
+.spec-table th,
+.spec-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.spec-table th {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  width: 130px;
+  padding-top: 0.75rem;
+}
+
+/* ---------- Images & Calculator Showcase ---------- */
+
+.hero-fig {
+  margin: 1.5rem 0 1.75rem;
+}
+
+.hero-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: var(--bg-alt);
+}
+
+.hero-fig figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.shot {
+  margin: 0;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.shot figcaption {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* ---------- Apps Page ---------- */
+
+.app-index {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-size: 0.92rem;
+}
+
+.app-index li {
+  margin: 0;
+}
+
+.app-block {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.app-block h2 {
+  margin: 0 0 0.4rem;
+  padding: 0;
+  border: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.app-id {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.note-box {
+  padding: 0.85rem 1rem;
+  background: var(--bg-alt);
+  border-left: 3px solid var(--line);
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0.75rem 0 1rem;
+}
+
+.soon-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+
+.soon-list li {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  gap: 0.25rem 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.soon-list .app-id {
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .soon-list li {
+    grid-template-columns: 1fr auto;
+  }
+  .soon-desc {
+    grid-column: 1 / -1;
+    color: var(--muted);
+  }
+}
+
+/* ---------- Emulator Page ---------- */
+
+.emulator-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 1.75rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+
+.emulator-host {
+  min-width: 0;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  padding: 1rem;
+}
+
+numos-emulator {
+  display: block;
+  width: 100%;
+  --numos-bg: transparent;
+}
+
+.emulator-status {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.emulator-side {
+  font-size: 0.92rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.9rem;
+}
+
+.emulator-side .btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 0.55rem;
+}
+
+@media (max-width: 780px) {
+  .emulator-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Worker Confirm/Unsubscribe Compatibility ---------- */
+
+.layout-page .main-content .container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.section-heading {
+  font-size: 1.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.prose-lead {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}

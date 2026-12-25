@@ -1,0 +1,295 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://absolutcas.com/#organization',
+      name: 'absolut-CAS',
+      url: 'https://absolutcas.com/',
+      description:
+        'An open hardware project that upgrades a Casio scientific calculator into a connected, programmable computer with open source firmware.',
+      logo: 'https://absolutcas.com/assets/img/og-card.png',
+      sameAs: ['https://github.com/AbuPaad/Absolut-CAS'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://absolutcas.com/#website',
+      url: 'https://absolutcas.com/',
+      name: 'absolut-CAS',
+      inLanguage: 'en',
+      publisher: { '@id': 'https://absolutcas.com/#organization' },
+    },
+    {
+      '@type': 'Product',
+      name: 'absolut-CAS drop-in kit',
+      description:
+        'A drop-in PCB, back shell and 2.4 inch colour IPS display that replace the internals of a Casio scientific calculator while keeping the original shell, keypad and form factor.',
+      category: 'Calculator upgrade hardware',
+      url: 'https://absolutcas.com/',
+      brand: { '@id': 'https://absolutcas.com/#organization' },
+    },
+  ],
+};
+---
+
+<Layout
+  title="absolut-CAS: Your Casio does more now."
+  description="A drop-in upgrade for Casio scientific calculators: Wi-Fi, exact CAS math, graphing, Game Boy core, and BYOK AI in your original shell."
+  jsonLd={jsonLd}
+>
+  <p class="meta">Open hardware · Open firmware · Zero subscriptions</p>
+  <h1>Your Casio scientific calculator, upgraded properly.</h1>
+  <p class="lead">
+    <strong>absolut-CAS</strong> is a drop-in PCB, back shell, and 2.4" color IPS display that fits
+    inside your existing Casio shell. Four screws, one connector, no soldering. Fully reversible.
+  </p>
+  <p class="lead">
+    It runs <strong>NumOS</strong> — a C++ port of{' '}
+    <a href="https://github.com/El-EnderJ/NeoCalculator" target="_blank" rel="noopener">Numos</a>{' '}
+    with exact symbolic CAS math, graphing, statistics, markdown notes, a Game Boy Color core, and
+    optional bring-your-own-key AI. No cloud lock-in, no account, no subscription.
+  </p>
+
+  <div class="actions">
+    <a class="btn primary" href="/emulator/">Try it in your browser →</a>
+    <a class="btn" href="#waitlist">Join the waitlist</a>
+    <a class="btn" href="/apps/">See all 11 apps</a>
+  </div>
+
+  <figure class="hero-fig">
+    <img
+      src="/assets/img/fx82.jpg"
+      alt="absolut-CAS drop-in upgrade installed inside a Casio fx-82 scientific calculator shell"
+      loading="eager"
+      decoding="async"
+    />
+    <figcaption>
+      Original shell and physical keypad. Replaced internals and 2.4" 320×240 IPS display (320×156
+      fitted canvas).
+    </figcaption>
+  </figure>
+
+  <div class="waitlist" id="waitlist">
+    <h2>Join the launch waitlist</h2>
+    <p>
+      One email when the launch date is set. Nothing else. No spam, no tracking, unsubscribe in one
+      click.
+    </p>
+    <form id="waitlist-form" novalidate>
+      <div class="waitlist-row">
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        />
+        <button class="btn primary" type="submit">Join waitlist</button>
+      </div>
+      <input
+        class="hp"
+        type="text"
+        name="hp"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
+    </form>
+    <p class="form-msg hidden" id="form-ok" role="status">
+      You're on the list. Check your inbox to confirm your address.
+    </p>
+    <p class="form-msg bad hidden" id="form-bad" role="alert">
+      Please enter a valid email address.
+    </p>
+  </div>
+
+  <h2>Real screen captures</h2>
+  <p>Straight from the firmware running on the 320×156 canvas. No mockups, no renders.</p>
+  <div class="shot-grid">
+    <figure class="shot">
+      <img
+        src="/assets/img/apps/calculation-1.webp"
+        alt="Exact stacked fraction 1/3 + 1/6 = 1/2 in Calculation"
+        loading="lazy"
+      />
+      <figcaption>Calculation — exact stacked fractions</figcaption>
+    </figure>
+    <figure class="shot">
+      <img
+        src="/assets/img/apps/grapher-2.webp"
+        alt="Plotted function curve with overlays in Grapher"
+        loading="lazy"
+      />
+      <figcaption>Grapher — curves, roots, tangents</figcaption>
+    </figure>
+    <figure class="shot">
+      <img
+        src="/assets/img/apps/calculus-1.webp"
+        alt="Symbolic differentiation in Calculus"
+        loading="lazy"
+      />
+      <figcaption>Calculus — symbolic diff &amp; integrate</figcaption>
+    </figure>
+    <figure class="shot">
+      <img
+        src="/assets/img/apps/ai-2.webp"
+        alt="On-device typeset integral rendered inside the AI app"
+        loading="lazy"
+      />
+      <figcaption>AI — streaming markdown &amp; math</figcaption>
+    </figure>
+    <figure class="shot">
+      <img
+        src="/assets/img/apps/gameboy-2.webp"
+        alt="Game Boy Color emulator running on the calculator screen"
+        loading="lazy"
+      />
+      <figcaption>Game Boy — GBC core on physical keys</figcaption>
+    </figure>
+    <figure class="shot">
+      <img
+        src="/assets/img/apps/statistics-3.webp"
+        alt="Histogram plot inside the Statistics app"
+        loading="lazy"
+      />
+      <figcaption>Statistics — tables &amp; histograms</figcaption>
+    </figure>
+  </div>
+  <p><a href="/apps/">Browse every app and screenshot →</a></p>
+
+  <h2>What's in the drop-in kit</h2>
+  <table class="spec-table">
+    <tbody>
+      <tr>
+        <th>PCB</th>
+        <td>
+          <strong>No-solder motherboard swap.</strong> Four screws, one connector. Swap out the OEM
+          board with no cutting or soldering; reversible back to stock anytime.
+        </td>
+      </tr>
+      <tr>
+        <th>Back shell</th>
+        <td>Replacement back shell shaped to fit the new internals cleanly.</td>
+      </tr>
+      <tr>
+        <th>Display</th>
+        <td>
+          <strong>2.4" color IPS LCD</strong> (ILI9341, 320×240 physical, 320×156 fitted canvas).
+        </td>
+      </tr>
+      <tr>
+        <th>Power</th>
+        <td>Internal rechargeable Li-ion battery charging over USB-C.</td>
+      </tr>
+      <tr>
+        <th>Storage</th>
+        <td>
+          <strong>microSD card slot</strong> for ROMs, markdown cheat sheets, notes, calculation
+          logs, and settings.
+        </td>
+      </tr>
+      <tr>
+        <th>Connectivity</th>
+        <td>
+          On-device Wi-Fi AP for phone setup portal, plus a pogo-pin header for an optional magnetic
+          OV2640 camera add-on. <em>(OTA Wi-Fi updates planned.)</em>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>What the firmware actually does</h2>
+  <ul>
+    <li>
+      <strong>Exact symbolic CAS (Giac / KhiCAS):</strong> exact fractions, calculus, integrals,
+      derivatives, matrix algebra, and equation solving typeset on device.
+    </li>
+    <li>
+      <strong>2D Function Grapher:</strong> implicit curves, inequalities, roots, extrema,
+      intersections, tangent and integral overlays.
+    </li>
+    <li>
+      <strong>Game Boy &amp; GBC core:</strong> integrated Walnut-CGB emulator driven by the
+      physical keypad, saves written back to microSD.
+    </li>
+    <li>
+      <strong>Markdown notes &amp; reader:</strong> cheat sheets and docs rendered straight off the
+      card.
+    </li>
+    <li>
+      <strong>BYOK AI integration:</strong> connects over Wi-Fi to a self-hosted open-source MCP
+      server with your own API keys. No locked subscription.
+    </li>
+  </ul>
+
+  <h2>Open means open</h2>
+  <p>
+    Schematics, PCB files, firmware, and tools are all public on{' '}
+    <a href="https://github.com/AbuPaad/Absolut-CAS" target="_blank" rel="noopener">GitHub</a>. Fork
+    it, write your own LVGL apps, or flash whatever you want.
+  </p>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('waitlist-form');
+      if (!form) return;
+      var msgOk = document.getElementById('form-ok');
+      var msgBad = document.getElementById('form-bad');
+      var submitBtn = form.querySelector('button[type="submit"]');
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var input = form.querySelector('input[type="email"]');
+        var email = (input.value || '').trim();
+        var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        msgOk.classList.add('hidden');
+        msgBad.classList.add('hidden');
+
+        if (!valid) {
+          msgBad.textContent = 'Please enter a valid email address.';
+          msgBad.classList.remove('hidden');
+          return;
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+
+        fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            email: email,
+            hp: (form.querySelector('input[name="hp"]') || {}).value || '',
+            source: 'landing',
+          }),
+        })
+          .then(function (res) {
+            return res.json().catch(function () {
+              return {};
+            });
+          })
+          .then(function (out) {
+            form.reset();
+            if (out && out.ok) {
+              msgOk.textContent = "You're on the list! Check your inbox to confirm.";
+              msgOk.classList.remove('hidden');
+            } else {
+              msgBad.textContent = 'Something went wrong. Try again in a minute.';
+              msgBad.classList.remove('hidden');
+            }
+          })
+          .catch(function () {
+            msgBad.textContent = 'Could not reach the server. Try again in a minute.';
+            msgBad.classList.remove('hidden');
+          })
+          .then(function () {
+            if (submitBtn) submitBtn.disabled = false;
+          });
+      });
+    })();
+  </script>
+</Layout>

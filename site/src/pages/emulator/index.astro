@@ -1,0 +1,62 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Browser Emulator — absolut-CAS / NumOS"
+  description="Run NumOS in your browser: the real C++ firmware compiled to WebAssembly, with the launcher, apps, CAS math, and Game Boy core."
+  wide={true}
+>
+  <p class="meta">Interactive WebAssembly Build</p>
+  <h1>NumOS Emulator</h1>
+  <p>
+    This is the actual C++ firmware that runs on the board, compiled to WebAssembly — not a
+    JavaScript mockup. Use the on-screen keypad or your keyboard.
+  </p>
+
+  <div class="emulator-layout">
+    <div class="emulator-host">
+      <!-- persistence="disabled" keeps the preloaded /numos MEMFS image intact
+           so the AI replay fixture and Game Boy ROMs aren't shadowed by IDBFS. -->
+      <numos-emulator autostart controls="auto" persistence="disabled"></numos-emulator>
+      <p class="emulator-status" id="wasm-status" role="status" aria-live="polite">
+        Loading NumOS…
+      </p>
+    </div>
+
+    <aside class="emulator-side">
+      <h3>Real firmware</h3>
+      <p>
+        Calculation, Grapher, Equations, Calculus, Statistics, AI, and more are all reachable from
+        the launcher.
+      </p>
+      <button class="btn primary" id="calc-theme-btn" type="button" disabled>
+        Switch calculator theme
+      </button>
+      <a class="btn" href="/#waitlist">Join the waitlist</a>
+      <a class="btn" href="/apps/">Browse app screenshots</a>
+    </aside>
+  </div>
+
+  <script type="module" src="/assets/numos-loader.js"></script>
+  <script type="module">
+    const calcThemeBtn = document.getElementById('calc-theme-btn');
+    const emulator = document.querySelector('numos-emulator');
+    const statusEl = document.getElementById('wasm-status');
+    if (calcThemeBtn && emulator) {
+      emulator.addEventListener('numos-ready', () => {
+        calcThemeBtn.disabled = false;
+        if (statusEl) statusEl.textContent = 'NumOS is running in this browser.';
+      });
+      emulator.addEventListener('numos-shutdown', () => {
+        calcThemeBtn.disabled = true;
+      });
+      emulator.addEventListener('numos-error', () => {
+        calcThemeBtn.disabled = true;
+      });
+      calcThemeBtn.addEventListener('click', () => {
+        emulator.toggleTheme();
+      });
+    }
+  </script>
+</Layout>

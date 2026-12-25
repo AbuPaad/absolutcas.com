@@ -1,0 +1,75 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { APPS, COMING_SOON } from '../../data/apps';
+---
+
+<Layout
+  title="Apps — absolut-CAS / NumOS"
+  description="Every app on the board, with real captures straight from the NumOS 320x156 canvas."
+>
+  <p class="meta">NumOS App Gallery</p>
+  <h1>Everything it runs, on the real screen.</h1>
+  <p class="lead">
+    Every screenshot below is a real capture from the firmware canvas. Want to click around
+    yourself? <a href="/emulator/">Launch the browser emulator →</a>
+  </p>
+
+  <ul class="app-index" aria-label="App list">
+    {APPS.map((app) => (
+      <li>
+        <a href={`#app-${app.slug}`}>
+          {app.name} <span class="app-id">{app.id}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  {APPS.map((app) => (
+    <article class="app-block" id={`app-${app.slug}`}>
+      <h2>
+        {app.name} <span class="app-id">APP {app.id}</span>
+      </h2>
+      <p>{app.summary}</p>
+
+      <div class="shot-grid">
+        {app.shots.map((shot) => (
+          <figure class="shot">
+            <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" />
+          </figure>
+        ))}
+      </div>
+
+      {app.caps && (
+        <ul>
+          {app.caps.map((cap) => (
+            <li>{cap}</li>
+          ))}
+        </ul>
+      )}
+
+      {app.note && <p class="note-box">{app.note}</p>}
+    </article>
+  ))}
+
+  <section id="coming-soon">
+    <h2>Coming soon</h2>
+    <p>
+      These run on the device but cannot be captured from the browser emulator yet, so they are
+      listed honestly without fake screenshots.
+    </p>
+    <ul class="soon-list">
+      {COMING_SOON.map((item) => (
+        <li>
+          <strong>{item.name}</strong>
+          <span class="soon-desc">{item.desc}</span>
+          <span class="app-id">{item.id}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="actions">
+    <a class="btn primary" href="/emulator/">Try the browser emulator →</a>
+    <a class="btn" href="/#waitlist">Join the waitlist</a>
+  </div>
+</Layout>

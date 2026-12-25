@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="About — absolut-CAS"
+  description="What absolut-CAS is: an open hardware drop-in kit and open source NumOS firmware for Casio scientific calculators."
+  ogType="article"
+>
+  <p class="meta">About</p>
+  <h1>What absolut-CAS is</h1>
+
+  <p>
+    <strong>absolut-CAS</strong> is an open hardware and open source project that upgrades a Casio
+    scientific calculator into a connected, programmable computer without replacing the calculator
+    you already know. The upgrade is a drop-in kit: a replacement PCB, a back shell, and a 2.4 inch
+    color IPS display that fit inside the original case and reuse the original keypad. Four screws
+    and one connector are all it takes, and the swap is completely reversible.
+  </p>
+  <p>
+    The board runs <strong>NumOS</strong>, an open firmware written in C++ on LVGL. NumOS keeps the
+    calculator a calculator first: it boots to the launcher, Calculation is the default, and every
+    app is built for the device's own keypad. From there you get an exact symbolic computer algebra
+    system, a 2D function grapher, statistics, equations, sequences, a Game Boy and Game Boy Color
+    core, a markdown reader, and an optional on-device assistant.
+  </p>
+  <p>
+    Everything is open. The schematics, PCB design, and firmware are all published, so anyone can
+    fork, modify, and flash the project. There is no cloud requirement, no account, and no
+    subscription. Nothing on this site is for sale yet: a launch is planned, and the waitlist is
+    where the date will be announced.
+  </p>
+
+  <div class="actions">
+    <a class="btn primary" href="/emulator/">Try the emulator →</a>
+    <a class="btn" href="/apps/">See the apps</a>
+    <a class="btn" href="https://github.com/AbuPaad/Absolut-CAS" target="_blank" rel="noopener">
+      GitHub repository
+    </a>
+  </div>
+</Layout>
