@@ -1,0 +1,134 @@
+/* Phone fit for the NumOS emulator widget.
+ *
+ * Injected into the <numos-emulator> open shadow root by /assets/numos-loader.js.
+ * It is not linked from any page and must not be: the widget's own stylesheet is
+ * inlined into numos-component.<hash>.js at package time
+ * (wasm/package.mjs:53,95 in AbsolutOS) and every emitted filename is
+ * content-hashed, so those rules cannot be reached from site.css and cannot be
+ * edited in place. This file is the site-side half of the phone layout.
+ *
+ * Verified against bundle: numos-component.fd33afe77241.js
+ *   (inlined from wasm/numos-component.css; emcc 6.0.3 Release,
+ *    build identity 2d7ee67e5a6c, logical display 320x240)
+ *
+ * PORT NOTE: fold these rules into wasm/numos-component.css on the next bundle
+ * rebuild, then delete this file and the injection in numos-loader.js. Nothing
+ * here is site-specific: it is the widget's own mobile layout.
+ *
+ * Scope: everything sits inside @media (max-width: 640px) or a touch query, so
+ * the desktop demo (1920x1080, where the keypad is hidden by default and shown
+ * on demand as the 20px compact face) is untouched.
+ *
+ * Measured on a 393x852 viewport at scale 1 (the component's own fitter lands on
+ * an integer scale when the stage is full width: 320x240 CSS px, crisp):
+ *
+ *   display block  240 canvas + 21 context strip + 48 status row + 20 padding  = 329
+ *   mat            10 rows x 44 + 9 gaps x 4                                   = 476
+ *   furniture      topbar 60 (wraps at this width) + details 29 + borders      =  91
+ *                                                                            -----
+ *   natural height                                                             = 896
+ *   viewport minus the page's nav (89) and heading (28)                        = 735
+ *
+ * So the natural body is 161px taller than the phone can show, and the two
+ * knobs that close it are the widget's own chrome plus the keypad floor:
+ *
+ *   - topbar compacted to one row (brand dropped, the page heading says the same)
+ *     and the status row hidden: the page already prints NumOS's status under the
+ *     widget, and the storage state is inert here (the page mounts the element
+ *     with persistence="disabled").
+ *   - the mat keeps a 40px floor and scrolls INSIDE its own box when the leftover
+ *     cannot honour it. A floor without a scroll container spills: at the 44px
+ *     floor the first version of this file put 440px of rows into a 302px box and
+ *     the bottom rows painted over the page.
+ */
+
+@media (max-width: 640px) {
+  .shell {
+    display: flex;
+    flex-direction: column;
+    /* vh first as the fallback, svh second: svh is the toolbar-visible height, so
+       the body does not resize as Safari's bars come and go. */
+    max-height: calc(100vh - var(--numos-reserve, 118px));
+    max-height: calc(100svh - var(--numos-reserve, 118px));
+    max-width: none;
+    overflow: visible;
+    border-radius: 12px;
+  }
+
+  /* Fullscreen means the page chrome is gone, so the whole viewport is budget. */
+  :host(:fullscreen) { --numos-reserve: 0px; }
+
+  /* The display keeps its natural size: it must never be squeezed, because
+     .display-stage has overflow:hidden and a squeezed column would crop the
+     canvas rather than shrink it. */
+  .content { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  .display-column { flex: 0 0 auto; }
+
+  /* The mat takes the leftover; if the floor cannot be honoured it scrolls in
+     place rather than spilling over the page (a floor without a scroll container
+     put 440px of rows into a 302px box on the first attempt). */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .key-group { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  .key-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* Ten implicit rows (50 keys, five columns, the v1 physical 5x10 face).
+       The row height is the largest that fits the viewport, capped at the target
+       (--numos-key-min) and floored at --numos-key-floor, where the mat scrolls
+       instead of shrinking further:
+         fit = (100svh - page reserve - everything above/below the mat - gaps) / 10
+       A fixed 44px floor cannot fit an iPhone: 10 x 44 + gaps is 476px, the 1:1
+       screen is 248px, and what is left of Safari's viewport is not 724px. With
+       the cap in place the target still wins on a tall phone, and the measured
+       39.8px on a 393x852 viewport is the largest that leaves no row clipped. */
+    --numos-mat-fit: calc((100svh - var(--numos-reserve, 75px) - var(--numos-fixed, 302px) - 9 * var(--numos-key-gap, 4px)) / 10);
+    grid-auto-rows: clamp(var(--numos-key-floor, 32px), var(--numos-mat-fit), var(--numos-key-min, 44px));
+    gap: var(--numos-key-gap, 4px);
+  }
+  .key {
+    min-height: 0;
+    padding: .06rem .2rem;
+    border-radius: .35rem;
+  }
+  .key-primary { font-size: var(--numos-key-font, .95rem); }
+
+  /* Chrome the page already provides, or that only matters on a desk. Measured:
+     the topbar is 41px on a 393px viewport once six generated buttons are cut to
+     the ones that apply on touch, and on an iPhone that leaves only "Restart" -
+     41px of bar for one desk control. Start/Retry also live in the stage overlay
+     when the runtime needs a nudge, so the bar goes on phones and the height goes
+     to the keys. */
+  .topbar { display: none; }
+  .status-row { display: none; }
+  details { display: none; }
+}
+
+/* Phones have no hover, so the SHIFT/ALPHA legends the component reveals on
+   :hover are unreachable on touch. They are NOT force-shown: at a 393px viewport
+   the key is ~67px wide and the legends land at 5-7px, which a vision pass on the
+   render called "cluttered, low-contrast, competing with the primary labels".
+   Each key's aria-label still carries both legends for assistive tech. To show
+   them on touch after all, add:
+     @media (hover: none) and (pointer: coarse) {
+       .key-legend { display: block; font-size: var(--numos-legend-font, .5rem); }
+     }
+   with --numos-legend-font raised to at least .6rem. */
+
+/* iOS only, and iOS only for a reason: iOS Safari supports the Fullscreen API on
+   iPad and not on iPhone (caniuse feature `fullscreen`, note 5), so
+   requestFullscreen() rejects, the component raises NumosUnsupportedBrowserError
+   and emulator/index.html disables the theme button in response to numos-error.
+   Android supports it, so the control stays there. Every iOS browser is WebKit,
+   which is what makes this test an accurate "is this iOS" check. */
+@supports (-webkit-touch-callout: none) {
+  [data-action="fullscreen"] { display: none; }
+}

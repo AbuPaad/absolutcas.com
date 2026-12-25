@@ -1,0 +1,344 @@
+static server: http://127.0.0.1:35091 -> /home/fih/musings/paadweb/public
+  [iphone15] waiting for wasm boot, state=undefined (0s)
+
+=== iphone15 393x852 dpr3 (state=ready) ===
+{
+  "viewport": {
+    "w": 393,
+    "h": 852
+  },
+  "pageScrollHeight": 1465,
+  "patchApplied": true,
+  "state": "ready",
+  "nav": {
+    "x": 0,
+    "y": 0,
+    "w": 393,
+    "h": 38
+  },
+  "heading": {
+    "x": 12,
+    "y": 43,
+    "w": 369,
+    "h": 28
+  },
+  "widget": {
+    "x": 12,
+    "y": 75,
+    "w": 369,
+    "h": 772
+  },
+  "widgetBottom": 847,
+  "fitsViewport": true,
+  "shellCss": {
+    "maxHeight": "777px",
+    "display": "flex",
+    "overflow": "visible"
+  },
+  "stage": {
+    "x": 22,
+    "y": 83,
+    "w": 349,
+    "h": 248
+  },
+  "canvas": {
+    "x": 37,
+    "y": 87,
+    "w": 320,
+    "h": 240
+  },
+  "canvasBacking": [
+    320,
+    240
+  ],
+  "canvasScaleCss": 1,
+  "topbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+  },
+  "contextStrip": {
+    "x": 22,
+    "y": 331,
+    "w": 349,
+    "h": 21
+  },
+  "appTip": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+  },
+  "statusRow": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+  },
+  "controls": {
+    "x": 13,
+    "y": 357,
+    "w": 367,
+    "h": 490
+  },
+  "matScrolled": {
+    "scrollHeight": 489,
+    "clientHeight": 489,
+    "hiddenBy": 0
+  },
+  "keypad": {
+    "x": 22,
+    "y": 364,
+    "w": 349,
+    "h": 475
+  },
+  "keyCount": 50,
+  "keyRows": 10,
+  "keyHeight": {
+    "min": 44,
+    "max": 44
+  },
+  "keyWidth": {
+    "min": 67,
+    "max": 67
+  },
+  "keyMinHeightCss": "0px",
+  "legendVisible": "none",
+  "legendText": "LOCK",
+  "fullscreenControl": "hidden",
+  "themeButtonEnabled": true
+}
+page errors: [
+  'warning: [NumOS] Rules for selecting event targets in HTML5 API are changing: instead of using document.getElementById() that only can refer to elements by their DOM ID, new event target selection mechanism us'
+]
+screenshot: /home/fih/musings/paadweb/reference/renders/emulator-iphone15.png
+  [small-360] waiting for wasm boot, state=undefined (0s)
+
+=== small-360 360x640 dpr3 (state=ready) ===
+{
+  "viewport": {
+    "w": 368,
+    "h": 655
+  },
+  "pageScrollHeight": 1276,
+  "patchApplied": true,
+  "state": "ready",
+  "nav": {
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 38
+  },
+  "heading": {
+    "x": 12,
+    "y": 43,
+    "w": 336,
+    "h": 28
+  },
+  "widget": {
+    "x": 12,
+    "y": 75,
+    "w": 336,
+    "h": 565
+  },
+  "widgetBottom": 640,
+  "fitsViewport": true,
+  "shellCss": {
+    "maxHeight": "565px",
+    "display": "flex",
+    "overflow": "visible"
+  },
+  "stage": {
+    "x": 22,
+    "y": 83,
+    "w": 316,
+    "h": 227
+  },
+  "canvas": {
+    "x": 34,
+    "y": 87,
+    "w": 292,
+    "h": 219
+  },
+  "canvasBacking": [
+    320,
+    240
+  ],
+  "canvasScaleCss": 0.912,
+  "topbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+  },
+  "contextStrip": {
+    "x": 22,
+    "y": 310,
+    "w": 316,
+    "h": 21
+  },
+  "appTip": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+  },
+  "statusRow": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+  },
+  "controls": {
+    "x": 13,
+    "y": 336,
+    "w": 334,
+    "h": 303
+  },
+  "matScrolled": {
+    "scrollHeight": 362,
+    "clientHeight": 302,
+    "hiddenBy": 60
+  },
+  "keypad": {
+    "x": 22,
+    "y": 343,
+    "w": 316,
+    "h": 288
+  },
+  "keyCount": 50,
+  "keyRows": 10,
+  "keyHeight": {
+    "min": 32,
+    "max": 32
+  },
+  "keyWidth": {
+    "min": 60,
+    "max": 60
+  },
+  "keyMinHeightCss": "0px",
+  "legendVisible": "none",
+  "legendText": "LOCK",
+  "fullscreenControl": "hidden",
+  "themeButtonEnabled": true
+}
+page errors: [
+  'warning: [NumOS] Rules for selecting event targets in HTML5 API are changing: instead of using document.getElementById() that only can refer to elements by their DOM ID, new event target selection mechanism us'
+]
+screenshot: /home/fih/musings/paadweb/reference/renders/emulator-small-360.png
+  [desktop-1920] waiting for wasm boot, state=undefined (0s)
+
+=== desktop-1920 1920x1080 dpr1 (state=ready) ===
+{
+  "viewport": {
+    "w": 1920,
+    "h": 1080
+  },
+  "pageScrollHeight": 1080,
+  "patchApplied": true,
+  "state": "ready",
+  "nav": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 71
+  },
+  "heading": {
+    "x": 364,
+    "y": 91,
+    "w": 1192,
+    "h": 71
+  },
+  "widget": {
+    "x": 364,
+    "y": 178,
+    "w": 848,
+    "h": 609
+  },
+  "widgetBottom": 788,
+  "fitsViewport": true,
+  "shellCss": {
+    "maxHeight": "none",
+    "display": "block",
+    "overflow": "hidden"
+  },
+  "stage": {
+    "x": 438,
+    "y": 223,
+    "w": 700,
+    "h": 488
+  },
+  "canvas": {
+    "x": 468,
+    "y": 227,
+    "w": 640,
+    "h": 480
+  },
+  "canvasBacking": [
+    320,
+    240
+  ],
+  "canvasScaleCss": 2,
+  "topbar": {
+    "x": 429,
+    "y": 179,
+    "w": 718,
+    "h": 37
+  },
+  "contextStrip": {
+    "x": 438,
+    "y": 711,
+    "w": 700,
+    "h": 21
+  },
+  "appTip": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+  },
+  "statusRow": {
+    "x": 438,
+    "y": 732,
+    "w": 700,
+    "h": 22
+  },
+  "controls": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+  },
+  "matScrolled": {
+    "scrollHeight": 0,
+    "clientHeight": 0,
+    "hiddenBy": 0
+  },
+  "keypad": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+  },
+  "keyCount": 50,
+  "keyRows": 1,
+  "keyHeight": {
+    "min": 0,
+    "max": 0
+  },
+  "keyWidth": {
+    "min": 0,
+    "max": 0
+  },
+  "keyMinHeightCss": "20px",
+  "legendVisible": "none",
+  "legendText": "LOCK",
+  "fullscreenControl": "visible",
+  "themeButtonEnabled": true
+}
+page errors: [
+  'warning: [NumOS] Rules for selecting event targets in HTML5 API are changing: instead of using document.getElementById() that only can refer to elements by their DOM ID, new event target selection mechanism us'
+]
+screenshot: /home/fih/musings/paadweb/reference/renders/emulator-desktop-1920.png
+node_exit=0

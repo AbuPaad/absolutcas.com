@@ -1,0 +1,22 @@
+# absolut-CAS
+
+> absolut-CAS is an open hardware and open source project that turns a Casio scientific calculator into a connected, programmable computer. A drop-in kit (replacement PCB, back shell and a 2.4 inch colour IPS display) fits inside the original case and reuses the original keypad, then runs NumOS: open C++ firmware that adds an exact symbolic CAS, a 2D grapher, statistics, equations, a Game Boy and Game Boy Color core, a markdown reader and an optional on-device assistant. There is no cloud requirement, no account and no subscription. The schematics, board files and firmware are all published.
+
+## Pages
+
+- [Front page](https://absolutcas.com/): what the project is, the hardware kit, the firmware capabilities and the launch waitlist.
+- [App gallery](https://absolutcas.com/apps/): every app on the device, with real captures from the screen.
+- [Browser emulator](https://absolutcas.com/emulator/): the real NumOS firmware compiled to WebAssembly, runnable in the browser.
+- [About](https://absolutcas.com/about/): the project in prose.
+- [Contact](https://absolutcas.com/contact/): how to reach the project.
+- [Privacy](https://absolutcas.com/privacy/): what the site collects (one email address, only if you join the waitlist).
+
+## Developer resources
+
+- [Project repository (GitHub)](https://github.com/AbuPaad/Absolut-CAS): schematics, PCB design and the NumOS firmware.
+- [Site source (GitHub)](https://github.com/AbuPaad/absolutcas.com): the static site in this repository.
+
+## Notes
+
+- The site is not a shop. Nothing on it is for sale; a launch is planned and the waitlist announces the date.
+- Upstream of the firmware is the open source NeoCalculator project.
